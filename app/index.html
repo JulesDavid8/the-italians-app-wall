@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mustard Seed Church</title>
+<meta name="description" content="Mustard Seed Church — a Reformed congregation in Mascoutah, Illinois. Service times, sermons, giving, and more.">
+<meta name="theme-color" content="#2E4B3C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mustard Seed">
+<style>
+/* ============ Theme ============ */
+:root{
+  --bg:#f7f3ea;
+  --card:#ffffff;
+  --card-2:#fbf8f1;
+  --text:#272217;
+  --muted:#6f6754;
+  --line:#e7e0d0;
+  --accent:#b98a1c;
+  --accent-strong:#8a660f;
+  --accent-soft:#f4e8c9;
+  --green:#2e4b3c;
+  --green-ink:#e9f2ec;
+  --danger:#a63a2b;
+  --shadow:0 1px 2px rgba(40,32,12,.06),0 6px 20px rgba(40,32,12,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16140e;
+    --card:#211e15;
+    --card-2:#282417;
+    --text:#f0e9d8;
+    --muted:#b0a689;
+    --line:#3a3423;
+    --accent:#e0b23f;
+    --accent-strong:#f0c65d;
+    --accent-soft:#3a3014;
+    --green:#24382d;
+    --green-ink:#dcebe1;
+    --danger:#e4785f;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f7f3ea; --card:#ffffff; --card-2:#fbf8f1; --text:#27221f; --muted:#6f6754;
+  --line:#e7e0d0; --accent:#b98a1c; --accent-strong:#8a660f; --accent-soft:#f4e8c9;
+  --green:#2e4b3c; --green-ink:#e9f2ec; --danger:#a63a2b;
+  --shadow:0 1px 2px rgba(40,32,12,.06),0 6px 20px rgba(40,32,12,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#16140e; --card:#211e15; --card-2:#282417; --text:#f0e9d8; --muted:#b0a689;
+  --line:#3a3423; --accent:#e0b23f; --accent-strong:#f0c65d; --accent-soft:#3a3014;
+  --green:#24382d; --green-ink:#dcebe1; --danger:#e4785f;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.35);
+}
+
+/* ============ Base ============ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100dvh;
+}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+a{color:var(--accent-strong)}
+button{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.25;margin:0}
+.app{max-width:640px;margin:0 auto;padding:0 16px 108px;position:relative}
+
+/* ============ Top bar ============ */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  margin:0 -16px 14px;
+  padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
+  background:var(--green);color:var(--green-ink);
+  display:flex;align-items:center;gap:11px;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+}
+.topbar .logo{width:36px;height:36px;flex:none}
+.topbar .name{font-weight:700;font-size:17px;letter-spacing:.2px}
+.topbar .sub{font-size:11.5px;opacity:.75;margin-top:1px}
+
+/* ============ Cards & layout ============ */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.card h2{font-size:19px;margin-bottom:8px}
+.card h3{font-size:15px}
+.kicker{
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-strong);margin-bottom:6px;
+}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.center{text-align:center}
+.mt0{margin-top:0}.mb0{margin-bottom:0}
+
+/* Hero */
+.hero{
+  background:linear-gradient(160deg,var(--green) 0%, #1d3227 100%);
+  color:var(--green-ink);border:none;
+}
+:root[data-theme="dark"] .hero{background:linear-gradient(160deg,#2a4335 0%,#182a20 100%)}
+.hero .kicker{color:var(--accent)}
+.hero h1{font-size:26px;margin:2px 0 8px}
+.hero p{margin:0;opacity:.92}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:none;border-radius:12px;padding:13px 18px;font-weight:650;font-size:15.5px;
+  cursor:pointer;text-decoration:none;transition:transform .05s ease,filter .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:#241c05}
+:root[data-theme="dark"] .btn-primary{color:#241c05}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-outline{
+  background:transparent;border:1.5px solid var(--line);color:var(--text);
+}
+.btn-outline:hover{border-color:var(--accent)}
+.btn-block{display:flex;width:100%}
+.btn-sm{padding:8px 12px;font-size:13.5px;border-radius:10px}
+.btn-danger{background:transparent;border:1.5px solid var(--line);color:var(--danger)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-row .btn{flex:1;min-width:130px}
+
+/* Quick actions */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.quick a{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:14px 4px 11px;text-decoration:none;color:var(--text);
+  font-size:12px;font-weight:600;box-shadow:var(--shadow);
+  -webkit-tap-highlight-color:transparent;
+}
+.quick a:active{transform:scale(.96)}
+.quick .qicon{
+  width:40px;height:40px;border-radius:12px;background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;color:var(--accent-strong);
+}
+.quick svg{width:21px;height:21px}
+
+/* Countdown */
+.count-row{display:flex;gap:10px;margin-top:12px}
+.count-cell{
+  flex:1;background:var(--card-2);border:1px solid var(--line);border-radius:12px;
+  text-align:center;padding:10px 2px;
+}
+.count-cell b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.count-cell span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.live-pill{
+  display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);
+  color:var(--accent-strong);font-weight:700;border-radius:999px;padding:8px 14px;margin-top:10px;
+}
+.live-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-strong);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Verse */
+.verse{font-size:17.5px;font-style:italic;margin:4px 0 8px}
+.verse-ref{font-weight:700;font-size:13.5px;color:var(--accent-strong)}
+
+/* Lists */
+.plainlist{list-style:none;margin:8px 0 0;padding:0}
+.plainlist li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.plainlist li:last-child{border-bottom:none}
+.plainlist .tick{color:var(--accent-strong);font-weight:800;flex:none}
+
+/* Accordion */
+details{border:1px solid var(--line);border-radius:12px;margin-bottom:9px;background:var(--card)}
+details summary{
+  cursor:pointer;padding:13px 15px;font-weight:650;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  -webkit-tap-highlight-color:transparent;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:19px;color:var(--muted);transition:transform .15s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{padding:0 15px 14px;color:var(--muted);font-size:14.5px}
+details .body p{margin:6px 0}
+
+/* ============ Tabs / panels ============ */
+.panel{display:none;animation:fadein .18s ease}
+.panel.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.tabbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:var(--card);border-top:1px solid var(--line);
+  display:flex;justify-content:center;
+  padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -4px 18px rgba(0,0,0,.07);
+}
+.tabbar-inner{display:flex;width:100%;max-width:640px}
+.tabbar button{
+  flex:1;background:none;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:9px 0 7px;color:var(--muted);font-size:10.5px;font-weight:650;
+  -webkit-tap-highlight-color:transparent;
+}
+.tabbar button svg{width:23px;height:23px}
+.tabbar button.active{color:var(--accent-strong)}
+.tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+
+/* ============ Journal ============ */
+.seg{
+  display:flex;background:var(--card-2);border:1px solid var(--line);
+  border-radius:12px;padding:4px;margin-bottom:14px;
+}
+.seg button{
+  flex:1;border:none;background:none;border-radius:9px;padding:9px 0;
+  font-weight:650;font-size:14px;color:var(--muted);cursor:pointer;
+}
+.seg button.active{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.note-item{cursor:pointer}
+.note-item:active{background:var(--card-2)}
+.note-item .card-title{font-weight:700;margin-bottom:2px}
+.note-item .card-meta{font-size:12.5px;color:var(--muted)}
+.note-item p{margin:7px 0 0;font-size:14px;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{
+  text-align:center;color:var(--muted);padding:34px 12px;border:1.5px dashed var(--line);
+  border-radius:14px;font-size:14.5px;
+}
+.prayer-item{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.prayer-item:last-child{border-bottom:none}
+.prayer-check{
+  width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--muted);
+  background:none;cursor:pointer;margin-top:1px;display:flex;align-items:center;justify-content:center;
+  color:transparent;font-size:13px;font-weight:900;
+}
+.prayer-item.answered .prayer-check{background:var(--accent);border-color:var(--accent);color:#241c05}
+.prayer-item.answered .ptext{text-decoration:line-through;color:var(--muted)}
+.prayer-item .pmeta{font-size:11.5px;color:var(--muted);margin-top:2px}
+.prayer-item .pdel{margin-left:auto;background:none;border:none;color:var(--muted);font-size:17px;cursor:pointer;padding:2px 6px}
+.addrow{display:flex;gap:9px;margin-bottom:6px}
+.addrow input{flex:1}
+
+/* Forms */
+input,textarea{
+  width:100%;background:var(--card-2);border:1.5px solid var(--line);border-radius:11px;
+  color:var(--text);padding:11px 13px;font:inherit;font-size:15px;
+}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{resize:vertical;min-height:96px}
+label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:12px 0 5px}
+
+/* Editor sheet */
+.sheet{
+  position:fixed;inset:0;z-index:60;background:var(--bg);
+  display:none;flex-direction:column;
+  padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  overflow:auto;
+}
+.sheet.open{display:flex}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:640px;margin:0 auto 4px;width:100%}
+.sheet-body{max-width:640px;margin:0 auto;width:100%}
+.sheet-head h2{font-size:18px}
+.iconbtn{background:none;border:none;font-size:15px;font-weight:650;color:var(--accent-strong);cursor:pointer;padding:8px 6px}
+
+/* Install banner */
+#installCard{display:none}
+#installCard.show{display:block}
+
+.fab-note{width:100%;margin:2px 0 16px}
+footer{
+  text-align:center;color:var(--muted);font-size:12px;padding:18px 8px 6px;line-height:1.6;
+}
+.toast{
+  position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+  background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:650;
+  opacity:0;pointer-events:none;transition:.25s;z-index:80;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#D9A62E"/>
+      <path d="M32 48 V29" stroke="#1d3227" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+      <path d="M32 36 C25 34.5 20.5 29 20 22 C27 22.5 31.5 27 32 34 Z" fill="#1d3227"/>
+      <path d="M32 31 C38.5 29.5 43 24.5 43.5 18 C37 18.5 32.5 23 32 30 Z" fill="#1d3227"/>
+      <circle cx="32" cy="51.5" r="3.1" fill="#1d3227"/>
+    </svg>
+    <div>
+      <div class="name serif">Mustard Seed Church</div>
+      <div class="sub">Mascoutah, Illinois</div>
+    </div>
+  </header>
+
+  <main>
+  <!-- ============ HOME ============ -->
+  <section class="panel active" id="panel-home" role="tabpanel" aria-label="Home">
+    <div class="card hero">
+      <div class="kicker">Welcome</div>
+      <h1 class="serif">Faith like a mustard seed</h1>
+      <p>Our mission is to share the gospel of Jesus Christ — through expository preaching, family-integrated worship, and Christ-centered fellowship.</p>
+    </div>
+
+    <div class="quick" aria-label="Quick actions">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=5261+State+Route+4%2C+Mascoutah%2C+IL+62258" target="_blank" rel="noopener">
+        <span class="qicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        Directions
+      </a>
+      <a href="#sermons" data-goto="sermons">
+        <span class="qicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>
+        Sermons
+      </a>
+      <a href="#give" data-goto="give">
+        <span class="qicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.4 3-3.1 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.4 1.5 4.1 3 5.5l7 7Z"/></svg></span>
+        Give
+      </a>
+      <a href="mailto:mscmascoutah@gmail.com">
+        <span class="qicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+        Email
+      </a>
+    </div>
+
+    <div class="card" id="serviceCard">
+      <div class="kicker">Sunday Worship</div>
+      <h2>Sundays · 10:15 AM</h2>
+      <p class="muted small mb0">5261 State Route 4, Mascoutah, IL 62258</p>
+      <div id="countdownWrap">
+        <div class="count-row" id="countRow" aria-label="Countdown to next service">
+          <div class="count-cell"><b id="cd-d">–</b><span>days</span></div>
+          <div class="count-cell"><b id="cd-h">–</b><span>hrs</span></div>
+          <div class="count-cell"><b id="cd-m">–</b><span>min</span></div>
+          <div class="count-cell"><b id="cd-s">–</b><span>sec</span></div>
+        </div>
+      </div>
+      <div id="liveNow" style="display:none"><span class="live-pill"><span class="dot"></span>Worship is gathering now — join us!</span></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Verse of the day</div>
+      <p class="verse serif" id="votdText">…</p>
+      <div class="verse-ref" id="votdRef"></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Current series</div>
+      <h2 class="serif">The Book of Jude</h2>
+      <p class="muted small">Contend earnestly for the faith once delivered to the saints. Follow along each Lord’s Day.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://open.spotify.com/show/4UuXWWp2xvcbo3Mfu4PLh8" target="_blank" rel="noopener">Listen on Spotify</a>
+        <button class="btn btn-outline" data-goto="journal">Take sermon notes</button>
+      </div>
+    </div>
+
+    <div class="card" id="installCard">
+      <div class="kicker">Get the app</div>
+      <h3>Add Mustard Seed to your home screen</h3>
+      <p class="muted small" id="installHint">Install this app for quick access to services, sermons, and your notes.</p>
+      <button class="btn btn-primary btn-block" id="installBtn" style="display:none">Install app</button>
+    </div>
+  </section>
+
+  <!-- ============ SERMONS ============ -->
+  <section class="panel" id="panel-sermons" role="tabpanel" aria-label="Sermons">
+    <div class="card hero">
+      <div class="kicker">Sermons</div>
+      <h1 class="serif">The Book of Jude</h1>
+      <p>Sunday morning expository sermons and Bible study series from Mustard Seed Church.</p>
+    </div>
+
+    <div class="card">
+      <h2>Listen anywhere</h2>
+      <p class="muted small">Every sermon is published to our podcast. Subscribe and never miss a message.</p>
+      <a class="btn btn-primary btn-block" href="https://open.spotify.com/show/4UuXWWp2xvcbo3Mfu4PLh8" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.34 14.52a.62.62 0 0 1-.86.21c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.22c3.81-.87 7.08-.5 9.72 1.11.3.18.39.57.21.86Zm1.23-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.78-2.13-9.96-1.17a.78.78 0 1 1-.45-1.5c3.63-1.1 8.15-.56 11.22 1.34.37.22.48.7.26 1.07Zm.11-2.83c-3.22-1.91-8.54-2.09-11.62-1.16a.94.94 0 1 1-.54-1.79c3.53-1.07 9.4-.86 13.11 1.34a.94.94 0 0 1-.95 1.61Z"/></svg>
+        Open the podcast on Spotify
+      </a>
+    </div>
+
+    <div class="card">
+      <h2>Follow along in Scripture</h2>
+      <p class="muted small">Read the current series text before Sunday.</p>
+      <div class="btn-row">
+        <a class="btn btn-outline" href="https://www.biblegateway.com/passage/?search=Jude%201&amp;version=KJV" target="_blank" rel="noopener">Read Jude</a>
+        <button class="btn btn-outline" data-goto="journal">Open sermon notes</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">What to expect</div>
+      <p class="muted small mb0">We preach verse by verse through books of the Bible — expository preaching that lets God’s Word set the agenda. Services are family-integrated: all ages worship together with congregational singing.</p>
+    </div>
+  </section>
+
+  <!-- ============ JOURNAL ============ -->
+  <section class="panel" id="panel-journal" role="tabpanel" aria-label="Journal">
+    <div class="seg" role="tablist" aria-label="Journal sections">
+      <button id="segNotes" class="active" role="tab" aria-selected="true">Sermon Notes</button>
+      <button id="segPrayers" role="tab" aria-selected="false">Prayer List</button>
+    </div>
+
+    <div id="notesView">
+      <button class="btn btn-primary btn-block fab-note" id="newNoteBtn">＋ New sermon note</button>
+      <div id="notesList"></div>
+    </div>
+
+    <div id="prayersView" style="display:none">
+      <div class="addrow">
+        <input id="prayerInput" type="text" placeholder="Add a prayer request…" aria-label="New prayer request">
+        <button class="btn btn-primary" id="addPrayerBtn">Add</button>
+      </div>
+      <p class="muted small">Tap the circle when God answers. Kept privately on your device.</p>
+      <div class="card" id="prayerCard"><div id="prayersList"></div></div>
+    </div>
+
+    <p class="muted small center">Notes and prayers are stored only on this device.</p>
+  </section>
+
+  <!-- ============ GIVE ============ -->
+  <section class="panel" id="panel-give" role="tabpanel" aria-label="Give">
+    <div class="card hero">
+      <div class="kicker">Giving</div>
+      <h1 class="serif">Simple and secure giving</h1>
+      <p>Give one-time or schedule recurring giving to support the ministry of Mustard Seed Church.</p>
+    </div>
+
+    <div class="card">
+      <h2>Give online</h2>
+      <p class="muted small">Online giving is processed securely through Tithe.ly. You can give by card or bank transfer, one-time or recurring.</p>
+      <a class="btn btn-primary btn-block" href="https://give.tithe.ly/?formId=de6578c5-6864-11ee-90fc-1260ab546d11" target="_blank" rel="noopener">Give now</a>
+    </div>
+
+    <div class="card">
+      <h2>Other ways to give</h2>
+      <ul class="plainlist small muted">
+        <li><span class="tick">✓</span>In person during Sunday worship</li>
+        <li><span class="tick">✓</span>Questions about giving? Email <a href="mailto:mscmascoutah@gmail.com">mscmascoutah@gmail.com</a></li>
+      </ul>
+    </div>
+
+    <div class="card center">
+      <p class="verse serif">“Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.”</p>
+      <div class="verse-ref">2 Corinthians 9:7</div>
+    </div>
+  </section>
+
+  <!-- ============ CONNECT ============ -->
+  <section class="panel" id="panel-connect" role="tabpanel" aria-label="Connect">
+    <div class="card hero">
+      <div class="kicker">Connect</div>
+      <h1 class="serif">Visit us this Sunday</h1>
+      <p>We’d love to worship with you. Come as you are — all ages worship together.</p>
+    </div>
+
+    <div class="card">
+      <h2>Service &amp; location</h2>
+      <ul class="plainlist small">
+        <li><span class="tick">⛪</span><span><b>Sunday Worship</b> · 10:15 AM</span></li>
+        <li><span class="tick">📍</span><span>5261 State Route 4, Mascoutah, IL 62258</span></li>
+        <li><span class="tick">🕘</span><span>Office hours by appointment</span></li>
+      </ul>
+      <div class="btn-row" style="margin-top:12px">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=5261+State+Route+4%2C+Mascoutah%2C+IL+62258" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn btn-outline" href="https://maps.apple.com/?q=5261+State+Route+4,+Mascoutah,+IL+62258" target="_blank" rel="noopener">Apple Maps</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Send us a message</h2>
+      <p class="muted small">Prayer requests, questions about visiting, or anything else — we’ll get back to you.</p>
+      <label for="msgName">Your name</label>
+      <input id="msgName" type="text" placeholder="Name (optional)">
+      <label for="msgBody">Message</label>
+      <textarea id="msgBody" placeholder="How can we pray for you?"></textarea>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn btn-primary" id="sendPrayerBtn">Send prayer request</button>
+        <button class="btn btn-outline" id="sendMsgBtn">Send message</button>
+      </div>
+      <p class="muted small mb0" style="margin-top:10px">Opens your email app addressed to mscmascoutah@gmail.com.</p>
+    </div>
+
+    <h2 class="serif" style="margin:20px 4px 10px">About Mustard Seed Church</h2>
+    <details>
+      <summary>Our mission</summary>
+      <div class="body"><p>Our mission at Mustard Seed Church is to share the gospel of Jesus Christ. We are a Reformed congregation in Mascoutah, Illinois, committed to the authority of Scripture in all of life and worship.</p></div>
+    </details>
+    <details>
+      <summary>What we believe</summary>
+      <div class="body">
+        <p>We hold to historic, Reformed Christianity as summarized in the <b>1689 Baptist Confession of Faith</b>, and we are affiliated with the <b>Fellowship of Independent Reformed Evangelicals (FIRE)</b>. In brief:</p>
+        <p>• The Scriptures are the inspired, infallible Word of God.<br>
+           • One God in three persons — Father, Son, and Holy Spirit.<br>
+           • Salvation by grace alone through faith alone in Christ alone.<br>
+           • Christ died, rose bodily, and intercedes for His people.<br>
+           • Believers’ baptism by immersion and the Lord’s Supper.<br>
+           • Christ will return; God will make all things new.</p>
+        <p><a href="https://mscmascoutah.com/what-we-believe/" target="_blank" rel="noopener">Read the full statement →</a></p>
+      </div>
+    </details>
+    <details>
+      <summary>The Five Solas</summary>
+      <div class="body">
+        <p><b>Sola Scriptura</b> — Scripture alone is our final authority.<br>
+        <b>Solus Christus</b> — Christ alone is our mediator and redeemer.<br>
+        <b>Sola Gratia</b> — Salvation is by grace alone.<br>
+        <b>Sola Fide</b> — We are justified through faith alone.<br>
+        <b>Soli Deo Gloria</b> — All of life is for the glory of God alone.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Our distinctives</summary>
+      <div class="body">
+        <p>• Expository preaching, verse by verse<br>
+        • Family-integrated worship — all ages together<br>
+        • Congregational singing<br>
+        • The regulative principle of worship<br>
+        • Meaningful church membership<br>
+        • Reformed theology<br>
+        • Biblical counseling<br>
+        • Mission-mindedness<br>
+        • Biblical leadership by elders and deacons</p>
+        <p><a href="https://mscmascoutah.com/distinctives/" target="_blank" rel="noopener">Learn more →</a></p>
+      </div>
+    </details>
+    <details>
+      <summary>Links</summary>
+      <div class="body">
+        <p><a href="https://mscmascoutah.com" target="_blank" rel="noopener">Church website</a><br>
+        <a href="https://open.spotify.com/show/4UuXWWp2xvcbo3Mfu4PLh8" target="_blank" rel="noopener">Sermon podcast on Spotify</a><br>
+        <a href="https://mscmascoutah.com/elders-deacons/" target="_blank" rel="noopener">Elders &amp; deacons</a></p>
+      </div>
+    </details>
+  </section>
+  </main>
+
+  <footer>
+    Mustard Seed Church · 5261 State Route 4, Mascoutah, IL 62258<br>
+    <a href="mailto:mscmascoutah@gmail.com">mscmascoutah@gmail.com</a> · <a href="https://mscmascoutah.com" target="_blank" rel="noopener">mscmascoutah.com</a>
+  </footer>
+</div>
+
+<!-- ============ Note editor sheet ============ -->
+<div class="sheet" id="noteSheet" role="dialog" aria-modal="true" aria-label="Sermon note editor">
+  <div class="sheet-head">
+    <button class="iconbtn" id="noteCancel">Close</button>
+    <h2 class="serif">Sermon note</h2>
+    <button class="iconbtn" id="noteSave"><b>Save</b></button>
+  </div>
+  <div class="sheet-body">
+    <label for="noteTitle">Title</label>
+    <input id="noteTitle" type="text" placeholder="e.g. Contending for the Faith">
+    <label for="notePassage">Passage / speaker</label>
+    <input id="notePassage" type="text" placeholder="e.g. Jude 3–4">
+    <label for="noteBody">Notes</label>
+    <textarea id="noteBody" rows="12" placeholder="What is God teaching you today?"></textarea>
+    <div class="btn-row" style="margin-top:14px">
+      <button class="btn btn-outline" id="noteShare">Share</button>
+      <button class="btn btn-danger" id="noteDelete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Tab bar ============ -->
+<nav class="tabbar" aria-label="Main navigation">
+  <div class="tabbar-inner" role="tablist">
+    <button data-tab="home" class="active" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
+      Home
+    </button>
+    <button data-tab="sermons" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      Sermons
+    </button>
+    <button data-tab="journal" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      Journal
+    </button>
+    <button data-tab="give" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.4 3-3.1 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.4 1.5 4.1 3 5.5l7 7Z"/></svg>
+      Give
+    </button>
+    <button data-tab="connect" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      Connect
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+/* ============ Tabs ============ */
+var TABS = ["home","sermons","journal","give","connect"];
+function showTab(name){
+  if (TABS.indexOf(name) === -1) name = "home";
+  $$(".panel").forEach(function(p){ p.classList.toggle("active", p.id === "panel-"+name); });
+  $$(".tabbar button").forEach(function(b){
+    var on = b.getAttribute("data-tab") === name;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  try { history.replaceState(null, "", "#"+name); } catch(e){}
+  window.scrollTo(0,0);
+}
+$$(".tabbar button").forEach(function(b){
+  b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
+});
+$$("[data-goto]").forEach(function(el){
+  el.addEventListener("click", function(ev){ ev.preventDefault(); showTab(el.getAttribute("data-goto")); });
+});
+showTab((location.hash || "#home").slice(1));
+
+/* ============ Service countdown (America/Chicago) ============ */
+var SERVICE_DOW = 0, SERVICE_H = 10, SERVICE_M = 15, SERVICE_LEN_MIN = 105;
+function chicagoNow(){
+  try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })); }
+  catch(e){ return new Date(); }
+}
+function tickCountdown(){
+  var now = chicagoNow();
+  var start = new Date(now);
+  start.setDate(now.getDate() + ((SERVICE_DOW - now.getDay()) + 7) % 7);
+  start.setHours(SERVICE_H, SERVICE_M, 0, 0);
+  var end = new Date(start.getTime() + SERVICE_LEN_MIN*60000);
+  var live = now.getDay() === SERVICE_DOW && now >= start && now < end;
+  if (!live && start <= now) { start.setDate(start.getDate() + 7); }
+  $("#liveNow").style.display = live ? "block" : "none";
+  $("#countdownWrap").style.display = live ? "none" : "block";
+  if (live) return;
+  var ms = start - now;
+  var d = Math.floor(ms/86400000);
+  var h = Math.floor(ms%86400000/3600000);
+  var m = Math.floor(ms%3600000/60000);
+  var s = Math.floor(ms%60000/1000);
+  $("#cd-d").textContent = d;
+  $("#cd-h").textContent = (h<10?"0":"")+h;
+  $("#cd-m").textContent = (m<10?"0":"")+m;
+  $("#cd-s").textContent = (s<10?"0":"")+s;
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+/* ============ Verse of the day (KJV, public domain) ============ */
+var VERSES = [
+  ["Matthew 17:20","If ye have faith as a grain of mustard seed … nothing shall be impossible unto you."],
+  ["Psalm 118:24","This is the day which the LORD hath made; we will rejoice and be glad in it."],
+  ["Proverbs 3:5–6","Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths."],
+  ["Romans 8:28","And we know that all things work together for good to them that love God, to them who are the called according to his purpose."],
+  ["Philippians 4:6","Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God."],
+  ["Isaiah 40:31","But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles."],
+  ["John 3:16","For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."],
+  ["Psalm 23:1","The LORD is my shepherd; I shall not want."],
+  ["Lamentations 3:22–23","It is of the LORD'S mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."],
+  ["Joshua 1:9","Be strong and of a good courage; be not afraid … for the LORD thy God is with thee whithersoever thou goest."],
+  ["Matthew 11:28","Come unto me, all ye that labour and are heavy laden, and I will give you rest."],
+  ["Psalm 46:1","God is our refuge and strength, a very present help in trouble."],
+  ["2 Timothy 3:16","All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness."],
+  ["Ephesians 2:8–9","For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: not of works, lest any man should boast."],
+  ["Jude 1:3","…ye should earnestly contend for the faith which was once delivered unto the saints."],
+  ["Psalm 119:105","Thy word is a lamp unto my feet, and a light unto my path."],
+  ["Romans 10:17","So then faith cometh by hearing, and hearing by the word of God."],
+  ["Galatians 2:20","I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me."],
+  ["1 Peter 5:7","Casting all your care upon him; for he careth for you."],
+  ["Colossians 3:23","And whatsoever ye do, do it heartily, as to the Lord, and not unto men."],
+  ["Micah 6:8","…what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"],
+  ["Hebrews 4:12","For the word of God is quick, and powerful, and sharper than any twoedged sword."],
+  ["Psalm 27:1","The LORD is my light and my salvation; whom shall I fear?"],
+  ["John 14:6","Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me."],
+  ["Romans 12:2","And be not conformed to this world: but be ye transformed by the renewing of your mind."],
+  ["Psalm 100:4","Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name."],
+  ["Isaiah 26:3","Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."],
+  ["Matthew 6:33","But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."],
+  ["James 1:5","If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."],
+  ["Psalm 34:8","O taste and see that the LORD is good: blessed is the man that trusteth in him."],
+  ["1 Corinthians 10:31","Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God."]
+];
+(function(){
+  var dayIndex = Math.floor(Date.now()/86400000) % VERSES.length;
+  $("#votdText").textContent = "“" + VERSES[dayIndex][1] + "”";
+  $("#votdRef").textContent = VERSES[dayIndex][0] + " (KJV)";
+})();
+
+/* ============ Storage helpers ============ */
+function load(key, fallback){
+  try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
+  catch(e){ return fallback; }
+}
+function save(key, val){
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){}
+}
+function toast(msg){
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+function fmtDate(ts){
+  try { return new Date(ts).toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric", year:"numeric" }); }
+  catch(e){ return ""; }
+}
+
+/* ============ Journal: segmented control ============ */
+$("#segNotes").addEventListener("click", function(){ setSeg(true); });
+$("#segPrayers").addEventListener("click", function(){ setSeg(false); });
+function setSeg(notes){
+  $("#segNotes").classList.toggle("active", notes);
+  $("#segPrayers").classList.toggle("active", !notes);
+  $("#segNotes").setAttribute("aria-selected", notes);
+  $("#segPrayers").setAttribute("aria-selected", !notes);
+  $("#notesView").style.display = notes ? "block" : "none";
+  $("#prayersView").style.display = notes ? "none" : "block";
+}
+
+/* ============ Sermon notes ============ */
+var NOTES_KEY = "msc_notes";
+var notes = load(NOTES_KEY, []);
+var editingId = null;
+
+function renderNotes(){
+  var list = $("#notesList");
+  list.innerHTML = "";
+  if (!notes.length){
+    var e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = "No notes yet. Start one this Sunday — tap “New sermon note.”";
+    list.appendChild(e);
+    return;
+  }
+  notes.slice().sort(function(a,b){ return b.updated - a.updated; }).forEach(function(n){
+    var card = document.createElement("div");
+    card.className = "card note-item";
+    var t = document.createElement("div");
+    t.className = "card-title";
+    t.textContent = n.title || "Untitled note";
+    var meta = document.createElement("div");
+    meta.className = "card-meta";
+    meta.textContent = (n.passage ? n.passage + " · " : "") + fmtDate(n.updated);
+    var p = document.createElement("p");
+    p.textContent = n.body || "";
+    card.appendChild(t); card.appendChild(meta); if (n.body) card.appendChild(p);
+    card.addEventListener("click", function(){ openEditor(n.id); });
+    list.appendChild(card);
+  });
+}
+function openEditor(id){
+  editingId = id;
+  var n = id ? notes.filter(function(x){ return x.id === id; })[0] : null;
+  $("#noteTitle").value = n ? n.title : "";
+  $("#notePassage").value = n ? n.passage : "";
+  $("#noteBody").value = n ? n.body : "";
+  $("#noteDelete").style.display = n ? "inline-flex" : "none";
+  $("#noteSheet").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeEditor(){
+  $("#noteSheet").classList.remove("open");
+  document.body.style.overflow = "";
+  editingId = null;
+}
+$("#newNoteBtn").addEventListener("click", function(){ openEditor(null); });
+$("#noteCancel").addEventListener("click", closeEditor);
+$("#noteSave").addEventListener("click", function(){
+  var title = $("#noteTitle").value.trim();
+  var passage = $("#notePassage").value.trim();
+  var body = $("#noteBody").value.trim();
+  if (!title && !body){ toast("Nothing to save yet"); return; }
+  if (editingId){
+    notes = notes.map(function(n){
+      return n.id === editingId ? { id:n.id, created:n.created, updated:Date.now(), title:title, passage:passage, body:body } : n;
+    });
+  } else {
+    notes.push({ id: "n" + Date.now() + Math.floor(Math.random()*1e4), created: Date.now(), updated: Date.now(), title:title, passage:passage, body:body });
+  }
+  save(NOTES_KEY, notes);
+  renderNotes();
+  closeEditor();
+  toast("Note saved");
+});
+$("#noteDelete").addEventListener("click", function(){
+  if (!editingId) { closeEditor(); return; }
+  if (!confirm("Delete this note?")) return;
+  notes = notes.filter(function(n){ return n.id !== editingId; });
+  save(NOTES_KEY, notes);
+  renderNotes();
+  closeEditor();
+  toast("Note deleted");
+});
+$("#noteShare").addEventListener("click", function(){
+  var text = ($("#noteTitle").value.trim() || "Sermon note") + "\n" +
+             ($("#notePassage").value.trim() ? $("#notePassage").value.trim() + "\n" : "") +
+             "\n" + $("#noteBody").value.trim() + "\n\n— Mustard Seed Church";
+  if (navigator.share){
+    navigator.share({ title: "Sermon note", text: text }).catch(function(){});
+  } else if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast("Copied to clipboard"); }, function(){ toast("Could not copy"); });
+  } else {
+    toast("Sharing not supported here");
+  }
+});
+renderNotes();
+
+/* ============ Prayer list ============ */
+var PRAYERS_KEY = "msc_prayers";
+var prayers = load(PRAYERS_KEY, []);
+function renderPrayers(){
+  var list = $("#prayersList");
+  list.innerHTML = "";
+  if (!prayers.length){
+    var e = document.createElement("div");
+    e.className = "empty";
+    e.style.border = "none";
+    e.textContent = "Your prayer list is empty. Add a request above.";
+    list.appendChild(e);
+    return;
+  }
+  prayers.slice().sort(function(a,b){ return (a.answered?1:0)-(b.answered?1:0) || b.created-a.created; }).forEach(function(p){
+    var row = document.createElement("div");
+    row.className = "prayer-item" + (p.answered ? " answered" : "");
+    var check = document.createElement("button");
+    check.className = "prayer-check";
+    check.setAttribute("aria-label", p.answered ? "Mark as unanswered" : "Mark as answered");
+    check.textContent = "✓";
+    check.addEventListener("click", function(){
+      p.answered = !p.answered;
+      save(PRAYERS_KEY, prayers);
+      renderPrayers();
+    });
+    var mid = document.createElement("div");
+    var txt = document.createElement("div");
+    txt.className = "ptext";
+    txt.textContent = p.text;
+    var meta = document.createElement("div");
+    meta.className = "pmeta";
+    meta.textContent = (p.answered ? "Answered · " : "Added · ") + fmtDate(p.created);
+    mid.appendChild(txt); mid.appendChild(meta);
+    var del = document.createElement("button");
+    del.className = "pdel";
+    del.setAttribute("aria-label", "Delete prayer");
+    del.textContent = "×";
+    del.addEventListener("click", function(){
+      prayers = prayers.filter(function(x){ return x.id !== p.id; });
+      save(PRAYERS_KEY, prayers);
+      renderPrayers();
+    });
+    row.appendChild(check); row.appendChild(mid); row.appendChild(del);
+    list.appendChild(row);
+  });
+}
+function addPrayer(){
+  var v = $("#prayerInput").value.trim();
+  if (!v) return;
+  prayers.push({ id: "p" + Date.now() + Math.floor(Math.random()*1e4), text: v, created: Date.now(), answered: false });
+  save(PRAYERS_KEY, prayers);
+  $("#prayerInput").value = "";
+  renderPrayers();
+}
+$("#addPrayerBtn").addEventListener("click", addPrayer);
+$("#prayerInput").addEventListener("keydown", function(e){ if (e.key === "Enter") addPrayer(); });
+renderPrayers();
+
+/* ============ Contact / prayer request mailto ============ */
+function composeMail(subject){
+  var name = $("#msgName").value.trim();
+  var body = $("#msgBody").value.trim();
+  if (!body){ toast("Please write a message first"); $("#msgBody").focus(); return; }
+  var full = body + (name ? "\n\n— " + name : "");
+  location.href = "mailto:mscmascoutah@gmail.com?subject=" + encodeURIComponent(subject) +
+                  "&body=" + encodeURIComponent(full);
+}
+$("#sendPrayerBtn").addEventListener("click", function(){ composeMail("Prayer Request (from the app)"); });
+$("#sendMsgBtn").addEventListener("click", function(){ composeMail("Message (from the app)"); });
+
+/* ============ Install prompt ============ */
+var deferredPrompt = null;
+var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+var isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredPrompt = e;
+  $("#installCard").classList.add("show");
+  $("#installBtn").style.display = "flex";
+});
+$("#installBtn").addEventListener("click", function(){
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){ deferredPrompt = null; $("#installCard").classList.remove("show"); });
+});
+if (isIOS && !isStandalone){
+  $("#installCard").classList.add("show");
+  $("#installHint").textContent = "On iPhone: tap the Share button in Safari, then “Add to Home Screen.”";
+}
+
+/* ============ Service worker ============ */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+})();
+</script>
+</body>
+</html>
