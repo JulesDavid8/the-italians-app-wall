@@ -13,7 +13,8 @@ A mobile app for [Mustard Seed Church](https://mscmascoutah.com) (Mascoutah, Ill
   - **Messages** — private one-to-one conversations between members, with a familiar chat-bubble interface.
   - **Approval gate** — new signups can't see the directory or message anyone until a church leader approves them inside the app.
 - **Give** — opens the church's real Tithe.ly giving form (one-time or recurring).
-- **Connect** — address with Google/Apple Maps buttons, prayer request / contact form (opens the email app addressed to the church), service times, and About sections: mission, what we believe (1689 Baptist Confession, FIRE), the Five Solas, and church distinctives.
+- **Connect** — address with Google/Apple Maps buttons, prayer request / contact form (opens the email app addressed to the church), service times, and About sections: mission, what we believe (1689 Baptist Confession, FIRE), elders & deacons, the Five Solas, and church distinctives with full descriptions. All of this — everything on the church website — is open to everyone, no account needed; only the members directory/messaging requires sign-in.
+- **Website-matched design** — the app uses the church's actual brand: the logo's green (#26A659) with the site's white/near-black palette, black buttons, and a MUSTARD·SEED wordmark header, in light and dark themes.
 - **Installable + offline** — web app manifest, app icons, and a service worker that caches the app so it opens instantly and works without a connection.
 - Automatic light and dark themes.
 
