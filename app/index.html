@@ -189,6 +189,83 @@ details[open] summary::after{transform:rotate(45deg)}
 details .body{padding:0 15px 14px;color:var(--muted);font-size:14.5px}
 details .body p{margin:6px 0}
 
+/* ============ Members ============ */
+select{
+  width:100%;background:var(--card-2);border:1.5px solid var(--line);border-radius:11px;
+  color:var(--text);padding:11px 13px;font:inherit;font-size:15px;
+}
+select:focus{outline:none;border-color:var(--accent)}
+.banner{
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;
+  padding:11px 14px;font-size:13px;color:var(--accent-strong);margin-bottom:14px;line-height:1.5;
+}
+.avatar{
+  width:42px;height:42px;border-radius:50%;background:var(--green);color:var(--green-ink);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;
+  flex:none;letter-spacing:.5px;
+}
+.member-head{display:flex;align-items:center;gap:12px}
+.member-head .mname{font-weight:700}
+.member-head .msub{font-size:12.5px;color:var(--muted)}
+.you-pill,.sample-pill{
+  display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;
+  padding:2px 8px;margin-left:6px;vertical-align:2px;
+}
+.you-pill{background:var(--accent-soft);color:var(--accent-strong)}
+.sample-pill{background:var(--card-2);border:1px solid var(--line);color:var(--muted)}
+.fam-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--muted)}
+.chip b{color:var(--text);font-weight:650}
+.contact-rows{margin-top:8px}
+.contact-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.contact-row:last-child{border-bottom:none}
+.contact-row svg{width:17px;height:17px;flex:none;color:var(--accent-strong)}
+.contact-row a{word-break:break-word}
+.share-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.share-row .share-label{font-size:13px;color:var(--muted);flex:1}
+.switch{position:relative;width:46px;height:27px;flex:none;display:inline-block}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .track{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s;cursor:pointer}
+.switch .track::after{
+  content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;
+  background:var(--card);transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+.switch input:checked + .track{background:var(--accent)}
+.switch input:checked + .track::after{transform:translateX(19px)}
+.switch input:focus-visible + .track{outline:2px solid var(--accent);outline-offset:2px}
+.fam-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.fam-row select{width:118px;flex:none}
+.fam-row .pdel{flex:none;background:none;border:none;color:var(--muted);font-size:19px;cursor:pointer;padding:2px 6px}
+.chat-item{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.chat-item:last-child{border-bottom:none}
+.chat-item .cmid{flex:1;min-width:0}
+.chat-item .cname{font-weight:700}
+.chat-item .clast{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item .ctime{font-size:11.5px;color:var(--muted);flex:none}
+.chat-head{
+  display:flex;align-items:center;gap:8px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:var(--green);color:var(--green-ink);flex:none;
+}
+.chat-head .back{background:none;border:none;color:inherit;font-size:15px;font-weight:650;cursor:pointer;padding:6px 8px 6px 0}
+.chat-head .cn{font-weight:700;font-size:17px}
+.chat-scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:14px 16px;max-width:640px;width:100%;margin:0 auto}
+.bubble{
+  max-width:80%;padding:9px 13px;border-radius:16px;margin:3px 0;font-size:15px;
+  line-height:1.45;white-space:pre-wrap;word-break:break-word;
+}
+.bubble.me{background:var(--accent);color:#241c05;align-self:flex-end;border-bottom-right-radius:5px}
+.bubble.them{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}
+.bubble-time{font-size:10.5px;color:var(--muted);margin:1px 4px 7px}
+.bubble-time.me{align-self:flex-end}
+.bubble-time.them{align-self:flex-start}
+.chat-inrow{
+  display:flex;gap:8px;flex:none;
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:var(--card);
+}
+.chat-inrow input{flex:1}
+
 /* ============ Tabs / panels ============ */
 .panel{display:none;animation:fadein .18s ease}
 .panel.active{display:block}
@@ -359,6 +436,13 @@ footer{
         <a class="btn btn-primary" href="https://open.spotify.com/show/4UuXWWp2xvcbo3Mfu4PLh8" target="_blank" rel="noopener">Listen on Spotify</a>
         <button class="btn btn-outline" data-goto="journal">Take sermon notes</button>
       </div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Church family</div>
+      <h2>Member directory &amp; messages</h2>
+      <p class="muted small">Create your profile, introduce your family, and message other members — you choose exactly what to share.</p>
+      <button class="btn btn-primary btn-block" data-goto="members">Open the members area</button>
     </div>
 
     <div class="card" id="installCard">
@@ -540,6 +624,108 @@ footer{
       </div>
     </details>
   </section>
+
+  <!-- ============ MEMBERS ============ -->
+  <section class="panel" id="panel-members" role="tabpanel" aria-label="Members">
+    <div class="banner" id="demoBanner" style="display:none">
+      <b>Demo mode.</b> Everything here is stored on this device with sample members, so feel free to explore.
+      To go live for your whole congregation, connect the church's free Firebase account — see the setup guide in the repository.
+    </div>
+
+    <!-- Signed out -->
+    <div id="mAuth">
+      <div class="card hero">
+        <div class="kicker">Members</div>
+        <h1 class="serif">Our church family</h1>
+        <p>A private directory and messages for the members of Mustard Seed Church. Share as much or as little as you like.</p>
+      </div>
+      <div class="card">
+        <h2 id="authTitle">Sign in</h2>
+        <div id="authNameWrap" style="display:none">
+          <label for="authName">Your name</label>
+          <input id="authName" type="text" autocomplete="name" placeholder="e.g. John Smith">
+        </div>
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <label for="authPass">Password</label>
+        <input id="authPass" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+        <p class="small mb0" id="authErr" style="color:var(--danger);display:none;margin-top:10px"></p>
+        <button class="btn btn-primary btn-block" id="authSubmit" style="margin-top:14px">Sign in</button>
+        <button class="btn btn-outline btn-block" id="demoQuick" style="display:none;margin-top:9px">Try it instantly (demo)</button>
+        <p class="small center" style="margin:12px 0 0"><a href="#" id="authSwap">New here? Create an account</a></p>
+      </div>
+      <div class="card">
+        <h3>Private by design</h3>
+        <p class="muted small mb0">The directory is only visible to approved church members — never public. Your address, email, and phone are hidden unless you choose to share them.</p>
+      </div>
+    </div>
+
+    <!-- Signed in -->
+    <div id="mMain" style="display:none">
+      <div class="banner" id="pendBanner" style="display:none">
+        <b>Almost there.</b> A church leader needs to approve your account before you can see the directory and send messages. You can set up your profile now.
+      </div>
+      <div class="seg" role="tablist" aria-label="Members sections">
+        <button id="segMsgs" class="active" role="tab" aria-selected="true">Messages</button>
+        <button id="segDir" role="tab" aria-selected="false">Directory</button>
+        <button id="segProf" role="tab" aria-selected="false">My Profile</button>
+      </div>
+
+      <div id="mMessages">
+        <div class="card"><div id="chatList"></div></div>
+        <p class="muted small center">Start a conversation from the Directory — tap “Message” on any member.</p>
+      </div>
+
+      <div id="mDirectory" style="display:none">
+        <div id="adminPending"></div>
+        <div id="dirList"></div>
+        <p class="muted small center">Members only see what each person has chosen to share.</p>
+      </div>
+
+      <div id="mProfile" style="display:none">
+        <div class="card">
+          <h2>Who you are</h2>
+          <label for="pName">Name</label>
+          <input id="pName" type="text" placeholder="Your name">
+          <label for="pBio">A little about you</label>
+          <input id="pBio" type="text" placeholder="e.g. Sunday greeter · been coming since 2020">
+        </div>
+
+        <div class="card">
+          <h2>Your family</h2>
+          <p class="muted small">Add your spouse and children so the church family can get to know yours.</p>
+          <div id="famRows"></div>
+          <button class="btn btn-outline btn-block btn-sm" id="famAdd">＋ Add family member</button>
+        </div>
+
+        <div class="card">
+          <h2>Contact details</h2>
+          <p class="muted small">Each item is shared with the church directory only while its switch is on.</p>
+          <label for="pEmail">Email</label>
+          <input id="pEmail" type="email" placeholder="you@example.com">
+          <div class="share-row">
+            <span class="share-label">Share my email with members</span>
+            <label class="switch"><input type="checkbox" id="shareEmail"><span class="track"></span></label>
+          </div>
+          <label for="pPhone">Phone</label>
+          <input id="pPhone" type="tel" placeholder="(618) 555-0100">
+          <div class="share-row">
+            <span class="share-label">Share my phone with members</span>
+            <label class="switch"><input type="checkbox" id="sharePhone"><span class="track"></span></label>
+          </div>
+          <label for="pAddress">Home address</label>
+          <input id="pAddress" type="text" placeholder="Street, town, state">
+          <div class="share-row">
+            <span class="share-label">Share my address with members</span>
+            <label class="switch"><input type="checkbox" id="shareAddress"><span class="track"></span></label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="profSave">Save profile</button>
+        <button class="btn btn-outline btn-block" id="signOutBtn" style="margin-top:9px">Sign out</button>
+      </div>
+    </div>
+  </section>
   </main>
 
   <footer>
@@ -569,6 +755,19 @@ footer{
   </div>
 </div>
 
+<!-- ============ Chat sheet ============ -->
+<div class="sheet" id="chatSheet" role="dialog" aria-modal="true" aria-label="Conversation" style="padding:0">
+  <div class="chat-head">
+    <button class="back" id="chatBack" aria-label="Back to messages">‹ Back</button>
+    <div class="cn serif" id="chatName">Conversation</div>
+  </div>
+  <div class="chat-scroll" id="chatScroll"></div>
+  <div class="chat-inrow">
+    <input id="chatInput" type="text" placeholder="Write a message…" aria-label="Message" autocomplete="off">
+    <button class="btn btn-primary" id="chatSend">Send</button>
+  </div>
+</div>
+
 <!-- ============ Tab bar ============ -->
 <nav class="tabbar" aria-label="Main navigation">
   <div class="tabbar-inner" role="tablist">
@@ -583,6 +782,10 @@ footer{
     <button data-tab="journal" role="tab" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
       Journal
+    </button>
+    <button data-tab="members" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Members
     </button>
     <button data-tab="give" role="tab" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.4 3-3.1 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.4 1.5 4.1 3 5.5l7 7Z"/></svg>
@@ -604,7 +807,7 @@ var $ = function(s){ return document.querySelector(s); };
 var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
 /* ============ Tabs ============ */
-var TABS = ["home","sermons","journal","give","connect"];
+var TABS = ["home","sermons","journal","members","give","connect"];
 function showTab(name){
   if (TABS.indexOf(name) === -1) name = "home";
   $$(".panel").forEach(function(p){ p.classList.toggle("active", p.id === "panel-"+name); });
@@ -904,6 +1107,668 @@ if (isIOS && !isStandalone){
   $("#installCard").classList.add("show");
   $("#installHint").textContent = "On iPhone: tap the Share button in Safari, then “Add to Home Screen.”";
 }
+
+/* ================================================================
+   MEMBERS AREA — profiles, private directory, member messaging
+   ================================================================
+   To go LIVE (accounts and messages shared across every member's
+   phone), connect a free Firebase project:
+     1. console.firebase.google.com → Add project (free Spark plan)
+     2. Build → Authentication → enable "Email/Password"
+     3. Build → Firestore Database → create database (production mode)
+     4. Firestore → Rules → paste the contents of firestore.rules
+        (in this folder) and publish
+     5. Project settings → Your apps → Web app → copy the config
+        object and paste it below in place of `null`
+     6. In Firestore, open your own document in the `members`
+        collection after signing up once, and set
+        approved: true, isAdmin: true — you can approve everyone
+        else from inside the app after that.
+   Until a config is provided, the members area runs in DEMO MODE:
+   fully functional, but stored only on this device with sample
+   members. */
+var FIREBASE_CONFIG = null;
+
+var ME = null;         // {uid, email} when signed in
+var MY_PROFILE = null; // this member's directory document
+var memberNames = {};  // uid → display name cache
+var mseg = "messages"; // active members sub-view
+var unsubChats = null, unsubMsgs = null, activeChat = null;
+var latestChats = [];
+
+function initialsOf(name){
+  var parts = String(name || "?").trim().split(/\s+/);
+  var s = (parts[0] ? parts[0][0] : "?") + (parts.length > 1 ? parts[parts.length-1][0] : "");
+  return s.toUpperCase();
+}
+function fmtClock(ts){
+  var d = new Date(ts), now = new Date();
+  if (d.toDateString() === now.toDateString())
+    return d.toLocaleTimeString([], { hour:"numeric", minute:"2-digit" });
+  return d.toLocaleDateString([], { month:"short", day:"numeric" });
+}
+
+/* ---------- Demo store: on-device, seeded with sample members ---------- */
+function demoStore(){
+  var MK="msc_m_members", CK="msc_m_chats", UK="msc_m_user", SK="msc_m_seeded", PK="msc_m_pass";
+  function members(){ return load(MK, {}); }
+  function chats(){ return load(CK, {}); }
+  function encPass(p){ try { return btoa(unescape(encodeURIComponent(p))); } catch(e){ return p; } }
+  if (!load(SK, false)){
+    var seed = {};
+    [
+      { uid:"seed_pastor", name:"James Whitfield", bio:"Pastor & elder — ask me anything about visiting or membership.",
+        family:[{rel:"Wife",name:"Ruth"},{rel:"Daughter",name:"Esther"},{rel:"Son",name:"Samuel"}],
+        email:"pastor@example.com", phone:"(618) 555-0142" },
+      { uid:"seed_baker", name:"Tom Baker", bio:"Deacon — building care and benevolence.",
+        family:[{rel:"Wife",name:"Linda"},{rel:"Son",name:"Caleb"},{rel:"Daughter",name:"Abigail"}],
+        email:"tbaker@example.com", address:"214 Oak St, Mascoutah, IL" },
+      { uid:"seed_grace", name:"Grace Sullivan", bio:"Hospitality team — I love welcoming new families.",
+        family:[], phone:"(618) 555-0188" },
+      { uid:"seed_miller", name:"David Miller", bio:"We host a monthly fellowship dinner — come along!",
+        family:[{rel:"Wife",name:"Anna"},{rel:"Son",name:"Noah"},{rel:"Daughter",name:"Lily"}],
+        email:"millerfam@example.com" }
+    ].forEach(function(m){ m.approved = true; m.isAdmin = false; m.sample = true; seed[m.uid] = m; });
+    save(MK, seed); save(SK, true);
+  }
+  var chatWatchers = {}, listWatchers = [];
+  function ping(id){
+    (chatWatchers[id] || []).forEach(function(f){ f(); });
+    listWatchers.forEach(function(f){ f(); });
+  }
+  return {
+    mode: "demo",
+    init: function(cb){
+      var uid = load(UK, null);
+      var m = members();
+      cb(uid && m[uid] ? { uid: uid, email: m[uid].accountEmail || "" } : null);
+    },
+    signUp: function(name, email, pass){
+      var m = members();
+      for (var k in m) if (m[k].accountEmail === email)
+        return Promise.reject(new Error("An account with that email already exists on this device. Try signing in."));
+      var uid = "u" + Date.now();
+      m[uid] = { uid: uid, name: name, bio: "", family: [], approved: true, isAdmin: false, accountEmail: email };
+      save(MK, m);
+      var p = load(PK, {}); p[email] = encPass(pass); save(PK, p);
+      save(UK, uid);
+      return Promise.resolve({ uid: uid, email: email });
+    },
+    signIn: function(email, pass){
+      var m = members(), p = load(PK, {}), hit = null;
+      for (var k in m) if (m[k].accountEmail === email) hit = m[k];
+      if (!hit || p[email] !== encPass(pass))
+        return Promise.reject(new Error("No matching account on this device. In demo mode, create an account first."));
+      save(UK, hit.uid);
+      return Promise.resolve({ uid: hit.uid, email: email });
+    },
+    demoQuick: function(){
+      var m = members();
+      if (!m.demo_you){
+        m.demo_you = { uid:"demo_you", name:"You (Demo)", bio:"", family:[], approved:true, isAdmin:false, accountEmail:"you@demo" };
+        save(MK, m);
+      }
+      save(UK, "demo_you");
+      return Promise.resolve({ uid:"demo_you", email:"you@demo" });
+    },
+    signOut: function(){ try { localStorage.removeItem(UK); } catch(e){} return Promise.resolve(); },
+    getProfile: function(uid){ return Promise.resolve(members()[uid] || null); },
+    saveProfile: function(uid, doc){
+      var m = members(), prev = m[uid] || {};
+      doc.uid = uid;
+      doc.approved = "approved" in prev ? prev.approved : true;
+      doc.isAdmin = !!prev.isAdmin;
+      doc.accountEmail = prev.accountEmail || "";
+      m[uid] = doc; save(MK, m);
+      return Promise.resolve();
+    },
+    listMembers: function(){
+      var m = members();
+      return Promise.resolve(Object.keys(m).map(function(k){ return m[k]; }).filter(function(x){ return x.approved; }));
+    },
+    listPending: function(){ return Promise.resolve([]); },
+    approve: function(){ return Promise.resolve(); },
+    chatId: function(a, b){ return [a, b].sort().join("__"); },
+    openChat: function(me, other){
+      var c = chats(), id = this.chatId(me, other);
+      if (!c[id]){ c[id] = { id:id, participants:[me, other], messages:[], updatedAt: Date.now(), last:"" }; save(CK, c); }
+      return Promise.resolve(id);
+    },
+    listChats: function(me, cb){
+      var f = function(){
+        var c = chats();
+        var arr = Object.keys(c).map(function(k){ return c[k]; })
+          .filter(function(x){ return x.participants.indexOf(me) >= 0; });
+        arr.sort(function(a, b){ return b.updatedAt - a.updatedAt; });
+        cb(arr);
+      };
+      listWatchers.push(f); f();
+      return function(){ listWatchers = listWatchers.filter(function(x){ return x !== f; }); };
+    },
+    watchMessages: function(id, cb){
+      var f = function(){ var c = chats(); cb((c[id] ? c[id].messages : []).slice()); };
+      (chatWatchers[id] = chatWatchers[id] || []).push(f); f();
+      return function(){ chatWatchers[id] = (chatWatchers[id] || []).filter(function(x){ return x !== f; }); };
+    },
+    sendMessage: function(id, from, text){
+      var c = chats();
+      if (!c[id]) return Promise.resolve();
+      c[id].messages.push({ from: from, text: text, ts: Date.now() });
+      c[id].updatedAt = Date.now(); c[id].last = text;
+      save(CK, c); ping(id);
+      var other = c[id].participants.filter(function(x){ return x !== from; })[0];
+      if (other && other.indexOf("seed_") === 0){
+        setTimeout(function(){
+          var c2 = chats(); if (!c2[id]) return;
+          var reply = "Thanks for the message! (Automatic demo reply — once Firebase is connected, real members answer here.)";
+          c2[id].messages.push({ from: other, text: reply, ts: Date.now() });
+          c2[id].updatedAt = Date.now(); c2[id].last = reply;
+          save(CK, c2); ping(id);
+        }, 1600);
+      }
+      return Promise.resolve();
+    }
+  };
+}
+
+/* ---------- Firebase store: live accounts across all devices ---------- */
+function firebaseStore(cfg){
+  var authM, fsM, auth, db, ready = null;
+  function boot(){
+    if (ready) return ready;
+    ready = Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+    ]).then(function(mods){
+      var app = mods[0].initializeApp(cfg);
+      authM = mods[1]; fsM = mods[2];
+      auth = authM.getAuth(app); db = fsM.getFirestore(app);
+    });
+    return ready;
+  }
+  function friendly(e){
+    var code = e && e.code || "";
+    var map = {
+      "auth/email-already-in-use": "That email already has an account. Try signing in.",
+      "auth/invalid-credential": "Wrong email or password.",
+      "auth/wrong-password": "Wrong email or password.",
+      "auth/user-not-found": "No account with that email. Create one below.",
+      "auth/weak-password": "Please use a password of at least 6 characters.",
+      "auth/invalid-email": "That doesn't look like a valid email address."
+    };
+    return new Error(map[code] || (e && e.message) || "Something went wrong. Please try again.");
+  }
+  return {
+    mode: "live",
+    init: function(cb){
+      boot().then(function(){
+        authM.onAuthStateChanged(auth, function(u){ cb(u ? { uid: u.uid, email: u.email } : null); });
+      }).catch(function(e){ console.warn("Firebase unavailable:", e); cb(null); });
+    },
+    signUp: function(name, email, pass){
+      return boot()
+        .then(function(){ return authM.createUserWithEmailAndPassword(auth, email, pass); })
+        .then(function(cred){
+          var uid = cred.user.uid;
+          return fsM.setDoc(fsM.doc(db, "members", uid),
+            { uid: uid, name: name, bio: "", family: [], approved: false, isAdmin: false, created: Date.now() })
+            .then(function(){ return { uid: uid, email: email }; });
+        })
+        .catch(function(e){ throw friendly(e); });
+    },
+    signIn: function(email, pass){
+      return boot()
+        .then(function(){ return authM.signInWithEmailAndPassword(auth, email, pass); })
+        .then(function(cred){ return { uid: cred.user.uid, email: email }; })
+        .catch(function(e){ throw friendly(e); });
+    },
+    signOut: function(){ return boot().then(function(){ return authM.signOut(auth); }); },
+    getProfile: function(uid){
+      return fsM.getDoc(fsM.doc(db, "members", uid)).then(function(s){ return s.exists() ? s.data() : null; });
+    },
+    saveProfile: function(uid, doc){
+      var self = this;
+      return self.getProfile(uid).then(function(prev){
+        doc.uid = uid;
+        doc.approved = prev ? !!prev.approved : false;
+        doc.isAdmin = prev ? !!prev.isAdmin : false;
+        doc.created = (prev && prev.created) || Date.now();
+        return fsM.setDoc(fsM.doc(db, "members", uid), doc);
+      });
+    },
+    listMembers: function(){
+      return fsM.getDocs(fsM.query(fsM.collection(db, "members"), fsM.where("approved", "==", true)))
+        .then(function(snap){ var a = []; snap.forEach(function(d){ a.push(d.data()); }); return a; });
+    },
+    listPending: function(){
+      return fsM.getDocs(fsM.query(fsM.collection(db, "members"), fsM.where("approved", "==", false)))
+        .then(function(snap){ var a = []; snap.forEach(function(d){ a.push(d.data()); }); return a; })
+        .catch(function(){ return []; });
+    },
+    approve: function(uid){ return fsM.updateDoc(fsM.doc(db, "members", uid), { approved: true }); },
+    chatId: function(a, b){ return [a, b].sort().join("__"); },
+    openChat: function(me, other){
+      var id = this.chatId(me, other);
+      return fsM.setDoc(fsM.doc(db, "chats", id),
+        { participants: [me, other].sort(), updatedAt: Date.now() }, { merge: true })
+        .then(function(){ return id; });
+    },
+    listChats: function(me, cb){
+      var q = fsM.query(fsM.collection(db, "chats"), fsM.where("participants", "array-contains", me));
+      return fsM.onSnapshot(q, function(snap){
+        var a = []; snap.forEach(function(d){ var x = d.data(); x.id = d.id; a.push(x); });
+        a.sort(function(x, y){ return (y.updatedAt || 0) - (x.updatedAt || 0); });
+        cb(a);
+      }, function(){ cb([]); });
+    },
+    watchMessages: function(id, cb){
+      var q = fsM.query(fsM.collection(db, "chats", id, "messages"), fsM.orderBy("ts"));
+      return fsM.onSnapshot(q, function(snap){
+        var a = []; snap.forEach(function(d){ a.push(d.data()); });
+        cb(a);
+      }, function(){ cb([]); });
+    },
+    sendMessage: function(id, from, text){
+      return Promise.all([
+        fsM.addDoc(fsM.collection(db, "chats", id, "messages"), { from: from, text: text, ts: Date.now() }),
+        fsM.setDoc(fsM.doc(db, "chats", id), { updatedAt: Date.now(), last: text }, { merge: true })
+      ]);
+    }
+  };
+}
+
+var store = FIREBASE_CONFIG ? firebaseStore(FIREBASE_CONFIG) : demoStore();
+
+/* ---------- Auth state & top-level rendering ---------- */
+function handleAuth(user){
+  if (user && ME && ME.uid === user.uid && MY_PROFILE) return;
+  ME = user;
+  if (!user){
+    MY_PROFILE = null;
+    if (unsubChats){ unsubChats(); unsubChats = null; }
+    renderMembers();
+    return;
+  }
+  store.getProfile(user.uid).then(function(p){
+    MY_PROFILE = p || { uid: user.uid, name: "", bio: "", family: [], approved: false, isAdmin: false };
+    prefetchNames();
+    renderMembers();
+  });
+}
+function prefetchNames(){
+  store.listMembers().then(function(list){
+    list.forEach(function(m){ memberNames[m.uid] = m.name; });
+    renderChatList(latestChats);
+  }).catch(function(){});
+}
+function isApprovedMe(){ return !!(MY_PROFILE && MY_PROFILE.approved); }
+
+function renderMembers(){
+  $("#demoBanner").style.display = store.mode === "demo" ? "block" : "none";
+  $("#mAuth").style.display = ME ? "none" : "block";
+  $("#mMain").style.display = ME ? "block" : "none";
+  if (!ME) return;
+  $("#pendBanner").style.display = isApprovedMe() ? "none" : "block";
+  if (!unsubChats && isApprovedMe()){
+    unsubChats = store.listChats(ME.uid, function(arr){ latestChats = arr; renderChatList(arr); });
+  }
+  setMseg(mseg);
+}
+
+/* ---------- Auth form ---------- */
+var authMode = "signin";
+function setAuthMode(mode){
+  authMode = mode;
+  $("#authTitle").textContent = mode === "signin" ? "Sign in" : "Create your account";
+  $("#authSubmit").textContent = mode === "signin" ? "Sign in" : "Create account";
+  $("#authNameWrap").style.display = mode === "signin" ? "none" : "block";
+  $("#authSwap").textContent = mode === "signin" ? "New here? Create an account" : "Already have an account? Sign in";
+  $("#authErr").style.display = "none";
+}
+$("#authSwap").addEventListener("click", function(e){
+  e.preventDefault();
+  setAuthMode(authMode === "signin" ? "signup" : "signin");
+});
+function authFail(msg){
+  var el = $("#authErr");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+$("#authSubmit").addEventListener("click", function(){
+  var email = $("#authEmail").value.trim();
+  var pass = $("#authPass").value;
+  var name = $("#authName").value.trim();
+  if (!email) return authFail("Please enter your email.");
+  if (!pass || pass.length < 6) return authFail("Please use a password of at least 6 characters.");
+  if (authMode === "signup" && !name) return authFail("Please enter your name.");
+  $("#authSubmit").disabled = true;
+  var p = authMode === "signin" ? store.signIn(email, pass) : store.signUp(name, email, pass);
+  p.then(function(user){
+    $("#authPass").value = "";
+    handleAuth(user);
+    if (authMode === "signup"){ mseg = "profile"; setMseg("profile"); toast("Welcome, " + name.split(" ")[0] + "!"); }
+  }).catch(function(e){
+    authFail(e && e.message || "Something went wrong. Please try again.");
+  }).then(function(){ $("#authSubmit").disabled = false; });
+});
+if (store.mode === "demo"){
+  $("#demoQuick").style.display = "flex";
+  $("#demoQuick").addEventListener("click", function(){
+    store.demoQuick().then(function(user){ handleAuth(user); toast("Signed in to the demo"); });
+  });
+}
+$("#signOutBtn").addEventListener("click", function(){
+  store.signOut().then(function(){
+    if (unsubChats){ unsubChats(); unsubChats = null; }
+    latestChats = [];
+    handleAuth(null);
+    toast("Signed out");
+  });
+});
+
+/* ---------- Members sub-navigation ---------- */
+function setMseg(name){
+  mseg = name;
+  var map = { messages: "#segMsgs", directory: "#segDir", profile: "#segProf" };
+  Object.keys(map).forEach(function(k){
+    var on = k === name;
+    $(map[k]).classList.toggle("active", on);
+    $(map[k]).setAttribute("aria-selected", on ? "true" : "false");
+  });
+  $("#mMessages").style.display = name === "messages" ? "block" : "none";
+  $("#mDirectory").style.display = name === "directory" ? "block" : "none";
+  $("#mProfile").style.display = name === "profile" ? "block" : "none";
+  if (name === "directory") renderDirectory();
+  if (name === "profile") fillProfileForm();
+  if (name === "messages") renderChatList(latestChats);
+}
+$("#segMsgs").addEventListener("click", function(){ setMseg("messages"); });
+$("#segDir").addEventListener("click", function(){ setMseg("directory"); });
+$("#segProf").addEventListener("click", function(){ setMseg("profile"); });
+
+/* ---------- Profile form ---------- */
+function localProfileKey(){ return "msc_m_local_" + (ME ? ME.uid : "anon"); }
+function famRow(rel, name){
+  var row = document.createElement("div");
+  row.className = "fam-row";
+  var sel = document.createElement("select");
+  sel.setAttribute("aria-label", "Relationship");
+  ["Wife","Husband","Son","Daughter","Other"].forEach(function(r){
+    var o = document.createElement("option");
+    o.value = r; o.textContent = r;
+    if (r === rel) o.selected = true;
+    sel.appendChild(o);
+  });
+  var inp = document.createElement("input");
+  inp.type = "text"; inp.placeholder = "Name"; inp.value = name || "";
+  inp.setAttribute("aria-label", "Family member name");
+  var del = document.createElement("button");
+  del.className = "pdel"; del.textContent = "×";
+  del.setAttribute("aria-label", "Remove family member");
+  del.addEventListener("click", function(){ row.remove(); });
+  row.appendChild(sel); row.appendChild(inp); row.appendChild(del);
+  return row;
+}
+$("#famAdd").addEventListener("click", function(){
+  $("#famRows").appendChild(famRow("Wife", ""));
+});
+function fillProfileForm(){
+  var local = load(localProfileKey(), null);
+  var p = local || MY_PROFILE || {};
+  $("#pName").value = p.name || "";
+  $("#pBio").value = p.bio || "";
+  $("#pEmail").value = p.email || (ME && ME.email !== "you@demo" ? ME.email : "") || "";
+  $("#pPhone").value = p.phone || "";
+  $("#pAddress").value = p.address || "";
+  $("#shareEmail").checked = local ? !!local.shareEmail : !!(MY_PROFILE && MY_PROFILE.email);
+  $("#sharePhone").checked = local ? !!local.sharePhone : !!(MY_PROFILE && MY_PROFILE.phone);
+  $("#shareAddress").checked = local ? !!local.shareAddress : !!(MY_PROFILE && MY_PROFILE.address);
+  var rows = $("#famRows");
+  rows.innerHTML = "";
+  (p.family || []).forEach(function(f){ rows.appendChild(famRow(f.rel, f.name)); });
+}
+$("#profSave").addEventListener("click", function(){
+  if (!ME) return;
+  var name = $("#pName").value.trim();
+  if (!name){ toast("Please enter your name"); $("#pName").focus(); return; }
+  var family = [];
+  $$("#famRows .fam-row").forEach(function(row){
+    var n = row.querySelector("input").value.trim();
+    if (n) family.push({ rel: row.querySelector("select").value, name: n });
+  });
+  var localCopy = {
+    name: name, bio: $("#pBio").value.trim(), family: family,
+    email: $("#pEmail").value.trim(), phone: $("#pPhone").value.trim(), address: $("#pAddress").value.trim(),
+    shareEmail: $("#shareEmail").checked, sharePhone: $("#sharePhone").checked, shareAddress: $("#shareAddress").checked
+  };
+  save(localProfileKey(), localCopy);
+  var pub = { name: name, bio: localCopy.bio, family: family };
+  if (localCopy.shareEmail && localCopy.email) pub.email = localCopy.email;
+  if (localCopy.sharePhone && localCopy.phone) pub.phone = localCopy.phone;
+  if (localCopy.shareAddress && localCopy.address) pub.address = localCopy.address;
+  $("#profSave").disabled = true;
+  store.saveProfile(ME.uid, pub).then(function(){
+    return store.getProfile(ME.uid);
+  }).then(function(p){
+    MY_PROFILE = p;
+    memberNames[ME.uid] = name;
+    toast("Profile saved");
+  }).catch(function(){
+    toast("Could not save — check your connection");
+  }).then(function(){ $("#profSave").disabled = false; });
+});
+
+/* ---------- Directory ---------- */
+var ICONS = {
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'
+};
+function contactRow(icon, node){
+  var row = document.createElement("div");
+  row.className = "contact-row";
+  var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.innerHTML = ICONS[icon];
+  row.appendChild(svg); row.appendChild(node);
+  return row;
+}
+function linkTo(href, text){
+  var a = document.createElement("a");
+  a.href = href; a.textContent = text;
+  return a;
+}
+function memberCard(m){
+  var card = document.createElement("div");
+  card.className = "card";
+  var head = document.createElement("div");
+  head.className = "member-head";
+  var av = document.createElement("div");
+  av.className = "avatar"; av.textContent = initialsOf(m.name);
+  var mid = document.createElement("div");
+  var nm = document.createElement("div");
+  nm.className = "mname"; nm.textContent = m.name || "Member";
+  if (ME && m.uid === ME.uid){
+    var yp = document.createElement("span"); yp.className = "you-pill"; yp.textContent = "You"; nm.appendChild(yp);
+  }
+  if (m.sample){
+    var sp = document.createElement("span"); sp.className = "sample-pill"; sp.textContent = "Sample"; nm.appendChild(sp);
+  }
+  var sub = document.createElement("div");
+  sub.className = "msub"; sub.textContent = m.bio || "";
+  mid.appendChild(nm); if (m.bio) mid.appendChild(sub);
+  head.appendChild(av); head.appendChild(mid);
+  card.appendChild(head);
+  if (m.family && m.family.length){
+    var chips = document.createElement("div");
+    chips.className = "fam-chips";
+    m.family.forEach(function(f){
+      var c = document.createElement("span");
+      c.className = "chip";
+      var b = document.createElement("b"); b.textContent = f.name;
+      c.appendChild(b); c.appendChild(document.createTextNode(" · " + f.rel));
+      chips.appendChild(c);
+    });
+    card.appendChild(chips);
+  }
+  var rows = document.createElement("div");
+  rows.className = "contact-rows";
+  if (m.email) rows.appendChild(contactRow("mail", linkTo("mailto:" + m.email, m.email)));
+  if (m.phone) rows.appendChild(contactRow("phone", linkTo("tel:" + m.phone.replace(/[^+\d]/g, ""), m.phone)));
+  if (m.address) rows.appendChild(contactRow("pin", linkTo("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(m.address), m.address)));
+  if (rows.children.length) card.appendChild(rows);
+  if (ME && m.uid !== ME.uid){
+    var msgBtn = document.createElement("button");
+    msgBtn.className = "btn btn-primary btn-block btn-sm";
+    msgBtn.style.marginTop = "12px";
+    msgBtn.textContent = "Message " + (m.name || "").split(" ")[0];
+    msgBtn.addEventListener("click", function(){ openChatWith(m.uid, m.name); });
+    card.appendChild(msgBtn);
+  }
+  return card;
+}
+function renderDirectory(){
+  var list = $("#dirList"), adminBox = $("#adminPending");
+  list.innerHTML = ""; adminBox.innerHTML = "";
+  if (!isApprovedMe()){
+    var e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = "The directory unlocks once a church leader approves your account.";
+    list.appendChild(e);
+    return;
+  }
+  if (MY_PROFILE && MY_PROFILE.isAdmin){
+    store.listPending().then(function(pend){
+      if (!pend.length) return;
+      var box = document.createElement("div");
+      box.className = "card";
+      var h = document.createElement("h3");
+      h.textContent = "Waiting for approval";
+      box.appendChild(h);
+      pend.forEach(function(p){
+        var row = document.createElement("div");
+        row.className = "chat-item";
+        var av = document.createElement("div"); av.className = "avatar"; av.textContent = initialsOf(p.name);
+        var mid = document.createElement("div"); mid.className = "cmid";
+        var nm = document.createElement("div"); nm.className = "cname"; nm.textContent = p.name || "New member";
+        mid.appendChild(nm);
+        var ok = document.createElement("button");
+        ok.className = "btn btn-primary btn-sm";
+        ok.textContent = "Approve";
+        ok.addEventListener("click", function(){
+          store.approve(p.uid).then(function(){ toast((p.name || "Member") + " approved"); renderDirectory(); });
+        });
+        row.appendChild(av); row.appendChild(mid); row.appendChild(ok);
+        box.appendChild(row);
+      });
+      adminBox.appendChild(box);
+    });
+  }
+  store.listMembers().then(function(members){
+    members.sort(function(a, b){ return (a.name || "").localeCompare(b.name || ""); });
+    members.forEach(function(m){
+      memberNames[m.uid] = m.name;
+      list.appendChild(memberCard(m));
+    });
+    if (!members.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "No members in the directory yet.";
+      list.appendChild(e);
+    }
+  });
+}
+
+/* ---------- Messages ---------- */
+function renderChatList(arr){
+  var box = $("#chatList");
+  box.innerHTML = "";
+  if (!ME) return;
+  if (!isApprovedMe()){
+    var e = document.createElement("div");
+    e.className = "empty"; e.style.border = "none";
+    e.textContent = "Messaging unlocks once your account is approved.";
+    box.appendChild(e);
+    return;
+  }
+  if (!arr.length){
+    var e2 = document.createElement("div");
+    e2.className = "empty"; e2.style.border = "none";
+    e2.textContent = "No conversations yet. Open the Directory and say hello!";
+    box.appendChild(e2);
+    return;
+  }
+  arr.forEach(function(c){
+    var other = c.participants.filter(function(x){ return x !== ME.uid; })[0];
+    var name = memberNames[other] || "Member";
+    var row = document.createElement("div");
+    row.className = "chat-item";
+    row.setAttribute("role", "button");
+    var av = document.createElement("div"); av.className = "avatar"; av.textContent = initialsOf(name);
+    var mid = document.createElement("div"); mid.className = "cmid";
+    var nm = document.createElement("div"); nm.className = "cname"; nm.textContent = name;
+    var lastMsg = document.createElement("div"); lastMsg.className = "clast"; lastMsg.textContent = c.last || "Say hello…";
+    mid.appendChild(nm); mid.appendChild(lastMsg);
+    var t = document.createElement("div"); t.className = "ctime"; t.textContent = c.updatedAt ? fmtClock(c.updatedAt) : "";
+    row.appendChild(av); row.appendChild(mid); row.appendChild(t);
+    row.addEventListener("click", function(){ openChatWith(other, name); });
+    box.appendChild(row);
+  });
+}
+function renderBubbles(msgs){
+  var boxEl = $("#chatScroll");
+  boxEl.innerHTML = "";
+  msgs.forEach(function(msg){
+    var mine = ME && msg.from === ME.uid;
+    var b = document.createElement("div");
+    b.className = "bubble " + (mine ? "me" : "them");
+    b.textContent = msg.text;
+    var t = document.createElement("div");
+    t.className = "bubble-time " + (mine ? "me" : "them");
+    t.textContent = fmtClock(msg.ts);
+    boxEl.appendChild(b); boxEl.appendChild(t);
+  });
+  boxEl.scrollTop = boxEl.scrollHeight;
+}
+function openChatWith(otherUid, name){
+  if (!ME) return;
+  if (!isApprovedMe()){ toast("Available after your account is approved"); return; }
+  store.openChat(ME.uid, otherUid).then(function(id){
+    activeChat = id;
+    $("#chatName").textContent = name || "Conversation";
+    $("#chatSheet").classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (unsubMsgs) unsubMsgs();
+    unsubMsgs = store.watchMessages(id, renderBubbles);
+    setTimeout(function(){ $("#chatInput").focus(); }, 60);
+  });
+}
+function closeChat(){
+  if (unsubMsgs){ unsubMsgs(); unsubMsgs = null; }
+  activeChat = null;
+  $("#chatSheet").classList.remove("open");
+  document.body.style.overflow = "";
+  showTab("members");
+  setMseg("messages");
+}
+$("#chatBack").addEventListener("click", closeChat);
+function sendCurrent(){
+  var inp = $("#chatInput");
+  var text = inp.value.trim();
+  if (!text || !activeChat || !ME) return;
+  inp.value = "";
+  store.sendMessage(activeChat, ME.uid, text);
+}
+$("#chatSend").addEventListener("click", sendCurrent);
+$("#chatInput").addEventListener("keydown", function(e){ if (e.key === "Enter") sendCurrent(); });
+
+store.init(handleAuth);
 
 /* ============ Service worker ============ */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){

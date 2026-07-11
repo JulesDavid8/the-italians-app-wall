@@ -7,6 +7,11 @@ A mobile app for [Mustard Seed Church](https://mscmascoutah.com) (Mascoutah, Ill
 - **Home** — welcome + mission, live countdown to Sunday worship (10:15 AM Central, switches to a "gathering now" banner during the service), daily rotating Scripture verse (KJV), and quick actions (directions, sermons, give, email).
 - **Sermons** — one-tap access to the church's sermon podcast on Spotify, the current series (Book of Jude), and a link to read the passage.
 - **Journal** — take sermon notes during the message and keep a personal prayer list (mark requests answered). Everything is stored privately on the member's device; notes can be shared via the phone's share sheet.
+- **Members** — a private members area:
+  - **Profiles** — each member says who they are, lists their family (wife, husband, sons, daughters), and adds address, email, and phone. Each contact detail has its own share switch — nothing appears in the directory unless that member turned it on.
+  - **Directory** — approved members browse the church family, with tap-to-call, tap-to-email, and tap-for-directions on whatever each person shared.
+  - **Messages** — private one-to-one conversations between members, with a familiar chat-bubble interface.
+  - **Approval gate** — new signups can't see the directory or message anyone until a church leader approves them inside the app.
 - **Give** — opens the church's real Tithe.ly giving form (one-time or recurring).
 - **Connect** — address with Google/Apple Maps buttons, prayer request / contact form (opens the email app addressed to the church), service times, and About sections: mission, what we believe (1689 Baptist Confession, FIRE), the Five Solas, and church distinctives.
 - **Installable + offline** — web app manifest, app icons, and a service worker that caches the app so it opens instantly and works without a connection.
@@ -19,8 +24,30 @@ app/
 ├── index.html            The entire app (HTML + CSS + JS, no build step, no dependencies)
 ├── manifest.webmanifest  PWA manifest (name, icons, colors, standalone display)
 ├── sw.js                 Service worker (offline caching)
+├── firestore.rules       Security rules for the members area (see below)
 └── icons/                App icons (192/512, maskable, apple-touch)
 ```
+
+## The members area: demo mode vs. live
+
+Member accounts, the directory, and messaging need a shared database so members see each other across devices. Out of the box the app runs the members area in **demo mode** — fully functional, but stored only on each device, with sample members — so you can explore it immediately.
+
+To go **live** for the whole congregation, connect a free [Firebase](https://console.firebase.google.com) project (Google's app platform; the free "Spark" plan is plenty for a church this size):
+
+1. Go to console.firebase.google.com → **Add project** (any name, e.g. "mustard-seed-app").
+2. **Build → Authentication → Get started** → enable **Email/Password**.
+3. **Build → Firestore Database → Create database** (production mode, any US location).
+4. In **Firestore → Rules**, paste the entire contents of `firestore.rules` from this folder and click **Publish**. These rules enforce the privacy model — don't skip this step.
+5. **Project settings (gear icon) → Your apps → Web (</>)** → register the app → copy the `firebaseConfig = { ... }` object.
+6. In `index.html`, find `var FIREBASE_CONFIG = null;` and replace `null` with that object. Bump the version in `sw.js` and redeploy.
+7. Sign up in the app once, then in Firebase console → Firestore → `members` collection, open your own document and set `approved: true` and `isAdmin: true`. From then on you approve everyone else with one tap inside the app (pending members appear at the top of the Directory).
+
+### Privacy model
+
+- The directory is **never public** — only signed-in, leader-approved members can read it.
+- New signups see nothing until approved.
+- Address, email, and phone appear in the directory **only** while that member's own share switch is on; the app never uploads an unshared detail.
+- Messages are readable only by the two people in the conversation (enforced server-side by `firestore.rules`).
 
 ## How to publish (free, ~5 minutes)
 

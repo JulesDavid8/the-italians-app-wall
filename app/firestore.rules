@@ -1,0 +1,80 @@
+// Firestore security rules for the Mustard Seed Church app members area.
+// Paste into Firebase console → Firestore Database → Rules, then Publish.
+//
+// Privacy model:
+//  - Anyone may create an account, but their member document starts with
+//    approved: false. Until a church admin flips it to true they cannot
+//    read the directory or send messages.
+//  - The app only ever writes address/email/phone into a member document
+//    when that member turned the matching share toggle on, so the
+//    directory contains nothing a member didn't choose to share.
+//  - Chats are readable/writable only by their two participants.
+//  - Members can never change their own approved/isAdmin flags; only
+//    admins can. Bootstrap the first admin by editing your own document
+//    in the Firebase console (approved: true, isAdmin: true).
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function myDoc() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid)).data;
+    }
+    function isApproved() {
+      return signedIn() && myDoc().approved == true;
+    }
+    function isAdmin() {
+      return signedIn() && myDoc().isAdmin == true;
+    }
+
+    match /members/{uid} {
+      // Own doc always readable; the rest of the directory only for
+      // approved members (admins also need to see pending signups).
+      allow read: if signedIn() && (request.auth.uid == uid || isApproved() || isAdmin());
+
+      // New signups start unapproved and non-admin, always.
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.approved == false
+        && request.resource.data.isAdmin == false;
+
+      // Members edit their own profile but can't touch their flags;
+      // admins may update anyone (e.g. to approve them).
+      allow update: if isAdmin()
+        || (signedIn()
+            && request.auth.uid == uid
+            && request.resource.data.approved == resource.data.approved
+            && request.resource.data.isAdmin == resource.data.isAdmin);
+
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
+    match /chats/{chatId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.participants;
+
+      allow create: if isApproved()
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.participants.size() == 2;
+
+      // Participants may update chat metadata (updatedAt, last message).
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.participants
+        && request.resource.data.participants == resource.data.participants;
+
+      match /messages/{msgId} {
+        function chatDoc() {
+          return get(/databases/$(database)/documents/chats/$(chatId)).data;
+        }
+        allow read: if signedIn() && request.auth.uid in chatDoc().participants;
+        allow create: if isApproved()
+          && request.auth.uid in chatDoc().participants
+          && request.resource.data.from == request.auth.uid;
+        // Messages are immutable once sent.
+        allow update, delete: if false;
+      }
+    }
+  }
+}
