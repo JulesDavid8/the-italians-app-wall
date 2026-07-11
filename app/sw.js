@@ -1,5 +1,5 @@
 /* Mustard Seed Church app — service worker */
-const CACHE = "msc-app-v3";
+const CACHE = "msc-app-v4";
 const ASSETS = [
   "./",
   "./index.html",

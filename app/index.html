@@ -708,7 +708,17 @@ footer{
     <!-- Signed in -->
     <div id="mMain" style="display:none">
       <div class="banner" id="pendBanner" style="display:none">
-        <b>Almost there.</b> A church leader needs to approve your account before you can see the directory and send messages. You can set up your profile now.
+        <b>Request sent — waiting for approval.</b> A church leader must approve your account before you can see the directory or send messages. You can set up your profile now so it's ready the moment you're approved.
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn btn-outline btn-sm" id="pendRefresh">Check approval status</button>
+          <button class="btn btn-outline btn-sm" id="pendAdminDemo" style="display:none">Demo: see the admin side</button>
+        </div>
+      </div>
+      <div class="banner" id="adminDemoBanner" style="display:none">
+        <b>Admin view (demo).</b> You're signed in as Pastor James Whitfield, the church admin. Approval requests appear at the top of the Directory.
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn btn-outline btn-sm" id="adminSwitchBack">Switch back to my account</button>
+        </div>
       </div>
       <div class="seg" role="tablist" aria-label="Members sections">
         <button id="segMsgs" class="active" role="tab" aria-selected="true">Messages</button>
@@ -1195,25 +1205,25 @@ function fmtClock(ts){
 
 /* ---------- Demo store: on-device, seeded with sample members ---------- */
 function demoStore(){
-  var MK="msc_m_members", CK="msc_m_chats", UK="msc_m_user", SK="msc_m_seeded", PK="msc_m_pass";
+  var MK="msc_m_members2", CK="msc_m_chats2", UK="msc_m_user2", SK="msc_m_seeded2", PK="msc_m_pass2", PREVK="msc_m_prev2";
   function members(){ return load(MK, {}); }
   function chats(){ return load(CK, {}); }
   function encPass(p){ try { return btoa(unescape(encodeURIComponent(p))); } catch(e){ return p; } }
   if (!load(SK, false)){
-    var seed = {};
+    var seed = members();
     [
       { uid:"seed_pastor", name:"James Whitfield", bio:"Pastor & elder — ask me anything about visiting or membership.",
         family:[{rel:"Wife",name:"Ruth"},{rel:"Daughter",name:"Esther"},{rel:"Son",name:"Samuel"}],
-        email:"pastor@example.com", phone:"(618) 555-0142" },
+        email:"pastor@example.com", phone:"(618) 555-0142", isAdmin:true },
       { uid:"seed_baker", name:"Tom Baker", bio:"Deacon — building care and benevolence.",
         family:[{rel:"Wife",name:"Linda"},{rel:"Son",name:"Caleb"},{rel:"Daughter",name:"Abigail"}],
-        email:"tbaker@example.com", address:"214 Oak St, Mascoutah, IL" },
+        email:"tbaker@example.com", address:"214 Oak St, Mascoutah, IL", isAdmin:false },
       { uid:"seed_grace", name:"Grace Sullivan", bio:"Hospitality team — I love welcoming new families.",
-        family:[], phone:"(618) 555-0188" },
+        family:[], phone:"(618) 555-0188", isAdmin:false },
       { uid:"seed_miller", name:"David Miller", bio:"We host a monthly fellowship dinner — come along!",
         family:[{rel:"Wife",name:"Anna"},{rel:"Son",name:"Noah"},{rel:"Daughter",name:"Lily"}],
-        email:"millerfam@example.com" }
-    ].forEach(function(m){ m.approved = true; m.isAdmin = false; m.sample = true; seed[m.uid] = m; });
+        email:"millerfam@example.com", isAdmin:false }
+    ].forEach(function(m){ m.approved = true; m.sample = true; seed[m.uid] = m; });
     save(MK, seed); save(SK, true);
   }
   var chatWatchers = {}, listWatchers = [];
@@ -1233,7 +1243,8 @@ function demoStore(){
       for (var k in m) if (m[k].accountEmail === email)
         return Promise.reject(new Error("An account with that email already exists on this device. Try signing in."));
       var uid = "u" + Date.now();
-      m[uid] = { uid: uid, name: name, bio: "", family: [], approved: true, isAdmin: false, accountEmail: email };
+      // Just like live mode: every new account waits for admin approval.
+      m[uid] = { uid: uid, name: name, bio: "", family: [], approved: false, isAdmin: false, accountEmail: email };
       save(MK, m);
       var p = load(PK, {}); p[email] = encPass(pass); save(PK, p);
       save(UK, uid);
@@ -1250,13 +1261,28 @@ function demoStore(){
     demoQuick: function(){
       var m = members();
       if (!m.demo_you){
-        m.demo_you = { uid:"demo_you", name:"You (Demo)", bio:"", family:[], approved:true, isAdmin:false, accountEmail:"you@demo" };
+        m.demo_you = { uid:"demo_you", name:"You (Demo)", bio:"", family:[], approved:false, isAdmin:false, accountEmail:"you@demo" };
         save(MK, m);
       }
       save(UK, "demo_you");
       return Promise.resolve({ uid:"demo_you", email:"you@demo" });
     },
-    signOut: function(){ try { localStorage.removeItem(UK); } catch(e){} return Promise.resolve(); },
+    signInAsAdmin: function(fromUid){
+      save(PREVK, fromUid || null);
+      save(UK, "seed_pastor");
+      return Promise.resolve({ uid:"seed_pastor", email:"pastor@example.com" });
+    },
+    switchBack: function(){
+      var prev = load(PREVK, null), m = members();
+      try { localStorage.removeItem(PREVK); } catch(e){}
+      if (prev && m[prev]){
+        save(UK, prev);
+        return Promise.resolve({ uid: prev, email: m[prev].accountEmail || "" });
+      }
+      try { localStorage.removeItem(UK); } catch(e){}
+      return Promise.resolve(null);
+    },
+    signOut: function(){ try { localStorage.removeItem(UK); localStorage.removeItem(PREVK); } catch(e){} return Promise.resolve(); },
     getProfile: function(uid){ return Promise.resolve(members()[uid] || null); },
     saveProfile: function(uid, doc){
       var m = members(), prev = m[uid] || {};
@@ -1271,8 +1297,25 @@ function demoStore(){
       var m = members();
       return Promise.resolve(Object.keys(m).map(function(k){ return m[k]; }).filter(function(x){ return x.approved; }));
     },
-    listPending: function(){ return Promise.resolve([]); },
-    approve: function(){ return Promise.resolve(); },
+    listPending: function(){
+      var m = members();
+      return Promise.resolve(Object.keys(m).map(function(k){ return m[k]; }).filter(function(x){ return !x.approved; }));
+    },
+    approve: function(uid){
+      var m = members();
+      if (m[uid]){ m[uid].approved = true; save(MK, m); }
+      return Promise.resolve();
+    },
+    decline: function(uid){
+      var m = members();
+      delete m[uid]; save(MK, m);
+      var c = chats(), changed = false;
+      Object.keys(c).forEach(function(id){
+        if (c[id].participants.indexOf(uid) >= 0){ delete c[id]; changed = true; }
+      });
+      if (changed) save(CK, c);
+      return Promise.resolve();
+    },
     chatId: function(a, b){ return [a, b].sort().join("__"); },
     openChat: function(me, other){
       var c = chats(), id = this.chatId(me, other);
@@ -1392,6 +1435,7 @@ function firebaseStore(cfg){
         .catch(function(){ return []; });
     },
     approve: function(uid){ return fsM.updateDoc(fsM.doc(db, "members", uid), { approved: true }); },
+    decline: function(uid){ return fsM.deleteDoc(fsM.doc(db, "members", uid)); },
     chatId: function(a, b){ return [a, b].sort().join("__"); },
     openChat: function(me, other){
       var id = this.chatId(me, other);
@@ -1428,10 +1472,12 @@ var store = FIREBASE_CONFIG ? firebaseStore(FIREBASE_CONFIG) : demoStore();
 /* ---------- Auth state & top-level rendering ---------- */
 function handleAuth(user){
   if (user && ME && ME.uid === user.uid && MY_PROFILE) return;
+  // Account changed (sign-out, sign-in, or demo admin switch): drop old subscriptions.
+  if (unsubChats){ unsubChats(); unsubChats = null; }
+  latestChats = [];
   ME = user;
   if (!user){
     MY_PROFILE = null;
-    if (unsubChats){ unsubChats(); unsubChats = null; }
     renderMembers();
     return;
   }
@@ -1450,16 +1496,43 @@ function prefetchNames(){
 function isApprovedMe(){ return !!(MY_PROFILE && MY_PROFILE.approved); }
 
 function renderMembers(){
-  $("#demoBanner").style.display = store.mode === "demo" ? "block" : "none";
+  var isDemoAdminView = store.mode === "demo" && ME && ME.uid === "seed_pastor";
+  $("#demoBanner").style.display = store.mode === "demo" && !isDemoAdminView ? "block" : "none";
   $("#mAuth").style.display = ME ? "none" : "block";
   $("#mMain").style.display = ME ? "block" : "none";
   if (!ME) return;
   $("#pendBanner").style.display = isApprovedMe() ? "none" : "block";
+  $("#pendAdminDemo").style.display = store.mode === "demo" ? "inline-flex" : "none";
+  $("#adminDemoBanner").style.display = isDemoAdminView ? "block" : "none";
   if (!unsubChats && isApprovedMe()){
     unsubChats = store.listChats(ME.uid, function(arr){ latestChats = arr; renderChatList(arr); });
   }
   setMseg(mseg);
 }
+$("#pendRefresh").addEventListener("click", function(){
+  if (!ME) return;
+  store.getProfile(ME.uid).then(function(p){
+    MY_PROFILE = p || MY_PROFILE;
+    renderMembers();
+    toast(isApprovedMe() ? "You're approved — welcome!" : "Still waiting for approval");
+  });
+});
+$("#pendAdminDemo").addEventListener("click", function(){
+  if (!store.signInAsAdmin) return;
+  store.signInAsAdmin(ME ? ME.uid : null).then(function(user){
+    mseg = "directory";
+    handleAuth(user);
+    toast("Now viewing as the church admin");
+  });
+});
+$("#adminSwitchBack").addEventListener("click", function(){
+  if (!store.switchBack) return;
+  store.switchBack().then(function(user){
+    mseg = "messages";
+    handleAuth(user);
+    toast(user ? "Back to your account" : "Signed out");
+  });
+});
 
 /* ---------- Auth form ---------- */
 var authMode = "signin";
@@ -1492,7 +1565,7 @@ $("#authSubmit").addEventListener("click", function(){
   p.then(function(user){
     $("#authPass").value = "";
     handleAuth(user);
-    if (authMode === "signup"){ mseg = "profile"; setMseg("profile"); toast("Welcome, " + name.split(" ")[0] + "!"); }
+    if (authMode === "signup"){ mseg = "profile"; setMseg("profile"); toast("Account created — awaiting church approval"); }
   }).catch(function(e){
     authFail(e && e.message || "Something went wrong. Please try again.");
   }).then(function(){ $("#authSubmit").disabled = false; });
@@ -1696,20 +1769,35 @@ function renderDirectory(){
       var h = document.createElement("h3");
       h.textContent = "Waiting for approval";
       box.appendChild(h);
+      var note = document.createElement("p");
+      note.className = "muted small";
+      note.textContent = "New account requests. Approving unlocks the directory and messaging for them; declining removes the request.";
+      box.appendChild(note);
       pend.forEach(function(p){
         var row = document.createElement("div");
         row.className = "chat-item";
+        row.style.cursor = "default";
         var av = document.createElement("div"); av.className = "avatar"; av.textContent = initialsOf(p.name);
         var mid = document.createElement("div"); mid.className = "cmid";
         var nm = document.createElement("div"); nm.className = "cname"; nm.textContent = p.name || "New member";
-        mid.appendChild(nm);
+        var em = document.createElement("div"); em.className = "clast";
+        em.textContent = p.accountEmail || "Requested to join";
+        mid.appendChild(nm); mid.appendChild(em);
         var ok = document.createElement("button");
         ok.className = "btn btn-primary btn-sm";
         ok.textContent = "Approve";
         ok.addEventListener("click", function(){
           store.approve(p.uid).then(function(){ toast((p.name || "Member") + " approved"); renderDirectory(); });
         });
-        row.appendChild(av); row.appendChild(mid); row.appendChild(ok);
+        var no = document.createElement("button");
+        no.className = "btn btn-danger btn-sm";
+        no.style.marginLeft = "6px";
+        no.textContent = "Decline";
+        no.addEventListener("click", function(){
+          if (!confirm("Decline " + (p.name || "this request") + "? Their request will be removed.")) return;
+          store.decline(p.uid).then(function(){ toast("Request declined"); renderDirectory(); });
+        });
+        row.appendChild(av); row.appendChild(mid); row.appendChild(ok); row.appendChild(no);
         box.appendChild(row);
       });
       adminBox.appendChild(box);
